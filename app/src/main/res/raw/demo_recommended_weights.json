@@ -1,0 +1,180 @@
+{
+  "id": "demo-recommended-weights",
+  "name": "Recommended weights",
+  "title": "Recommended weights",
+  "duration": 70,
+  "audioSets": [
+    {
+      "id": "5169",
+      "type": "INSTRUCTION",
+      "text": "Squat",
+      "textPhonetic": null,
+      "audioFile": "https://cdn.fizzup.com/vocal_instructions/158141430565_squat_fr_boosted_4db_60-105.mp3",
+      "duration": 853
+    },
+    {
+      "id": "demo-repetitions",
+      "text": "12 répétitions",
+      "type": "workout_generic"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1158",
+      "name": "Squat",
+      "execution": [
+        "Debout, pieds légèrement plus écartés que la largeur d'épaules",
+        "Pointes de pieds orientées légèrement vers l'extérieur",
+        "Posez les haltères sur vos épaules",
+        "Fléchissez les jambes en poussant les fesses vers l'arrière",
+        "Descendez jusqu'à ce que les fesses arrivent à hauteur des genoux",
+        "Poussez pour revenir en position de départ"
+      ],
+      "duration": 2800,
+      "cover": "https://cdn.fizzup.com/full/exercises/16032059821158_dumbbells_squat.png"
+    }
+  ],
+  "sections": [
+    {
+      "id": "demo-recommended-weights",
+      "type": "CHALLENGE",
+      "duration": 70,
+      "calories": 0,
+      "executionMode": "CIRCUIT",
+      "name": "Recommended weights",
+      "optional": false,
+      "premium": false,
+      "tasks": [
+        {
+          "promptTaskType": "PROMPT_RECOMMENDED_WEIGHT",
+          "title": "Which weight do you want to use?",
+          "subtitle": "Weight of one dumbbell",
+          "values": [
+            {
+              "recommendedWeight": {
+                "value": 18.5,
+                "unit": "KILO"
+              },
+              "weightOptions": [
+                {
+                  "weight": {
+                    "value": 16,
+                    "unit": "KILO"
+                  },
+                  "repetitions": 39
+                },
+                {
+                  "weight": {
+                    "value": 18,
+                    "unit": "KILO"
+                  },
+                  "repetitions": 30
+                },
+                {
+                  "weight": {
+                    "value": 18.5,
+                    "unit": "KILO"
+                  },
+                  "repetitions": 12
+                },
+                {
+                  "weight": {
+                    "value": 20,
+                    "unit": "KILO"
+                  },
+                  "repetitions": 10
+                },
+                {
+                  "weight": {
+                    "value": 22,
+                    "unit": "KILO"
+                  },
+                  "repetitions": 3
+                },
+                {
+                  "weight": {
+                    "value": 24,
+                    "unit": "KILO"
+                  },
+                  "repetitions": 2
+                }
+              ],
+              "tooLightRepetitions": 30,
+              "tooHeavyRepetitions": 3
+            }
+          ]
+        },
+        {
+          "effortType": "ONE_REP_MAX",
+          "exerciseId": "1158",
+          "side": null,
+          "nbRepetition": 12,
+          "duration": 30,
+          "noSeries": 1,
+          "nbSeries": 2,
+          "asymmetricType": "NOT_ASYMMETRIC",
+          "progressionSegment": 1,
+          "audioSets": [
+            {
+              "audioSetsId": [
+                "5169",
+                "demo-repetitions"
+              ],
+              "timestamp": 0,
+              "type": "INSTRUCTION"
+            }
+          ],
+          "video": {
+            "cover": "https://cdn.fizzup.com/full/exercises/16032059821158_dumbbells_squat.png",
+            "textPrimaryColor": 0,
+            "textSecondaryColor": 6316128,
+            "tintColor": 14277078,
+            "video": "https://cdn.fizzup.com/full/exercise_videos/1551201694_1158_DUMBBELLS_SQUAT.mp4"
+          },
+          "weight": {
+            "value": 18.5,
+            "unit": "KILO"
+          }
+        },
+        {
+          "restTaskType": "REST_BETWEEN_EXERCISE",
+          "restTime": 10,
+          "audioSets": []
+        },
+        {
+          "effortType": "ONE_REP_MAX",
+          "exerciseId": "1158",
+          "side": null,
+          "nbRepetition": 12,
+          "duration": 30,
+          "noSeries": 2,
+          "nbSeries": 2,
+          "asymmetricType": "NOT_ASYMMETRIC",
+          "progressionSegment": 1,
+          "audioSets": [
+            {
+              "audioSetsId": [
+                "5169",
+                "demo-repetitions"
+              ],
+              "timestamp": 0,
+              "type": "INSTRUCTION"
+            }
+          ],
+          "video": {
+            "cover": "https://cdn.fizzup.com/full/exercises/16032059821158_dumbbells_squat.png",
+            "textPrimaryColor": 0,
+            "textSecondaryColor": 6316128,
+            "tintColor": 14277078,
+            "video": "https://cdn.fizzup.com/full/exercise_videos/1551201694_1158_DUMBBELLS_SQUAT.mp4"
+          },
+          "weight": {
+            "value": 18.5,
+            "unit": "KILO"
+          }
+        }
+      ],
+      "order": 0
+    }
+  ]
+}

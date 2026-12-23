@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.apollographql.apollo.api.toJson
 import com.fizzup.trainingkitsdkdemo.type.WorkoutFormat
 import com.fizzup.trainingkitsdkdemo.type.WorkoutType
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -83,6 +84,36 @@ class MainActivityViewModel(
                 _workouts.postValue(workoutPreviews)
             } catch (e: Exception) {
                 _error.postValue("Impossible de récupérer les séances.")
+            } finally {
+                _isLoading.postValue(false)
+            }
+        }
+    }
+
+    fun launchRecommendedWeightWorkout(content: JSONObject) {
+        if (_isLoading.value == true) return
+        _isLoading.value = true
+        _error.value = null
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val id = _workouts.value?.firstOrNull()?.id
+                    ?: workoutRepository.getDemoWorkouts().data?.publicWorkouts?.edges
+                        ?.firstOrNull()?.node?.workoutPreviewItem?.id
+                    ?: error("No endpoint workout available to request a TrainingKit token")
+                // Request a device-bound token through the existing session endpoint.
+                // The workout content to launch remains the bundled v36 fixture.
+                val response = workoutRepository.getDemoWorkoutContent(id)
+                val token = (response.extensions["trainingkit"] as? Map<*, *>)
+                    ?.get("token") as? String
+                if (response.errors?.isNotEmpty() == true || token.isNullOrBlank()) {
+                    _error.postValue("Impossible de récupérer le token pour la séance de poids recommandés.")
+                } else {
+                    _workoutToLaunch.postValue(Workout(false, content, token))
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _error.postValue("Impossible d’ouvrir la séance de poids recommandés. Vérifiez votre connexion et réessayez.")
             } finally {
                 _isLoading.postValue(false)
             }

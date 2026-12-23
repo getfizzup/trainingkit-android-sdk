@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -129,6 +130,22 @@ class MainActivity : ComponentActivity() {
                         fontSize = 24.sp,
                         color = Color.White
                     )
+
+                    Button(
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !isLoaderDisplayed.value,
+                        onClick = {
+                            val content = resources.openRawResource(R.raw.demo_recommended_weights)
+                                .bufferedReader().use { JSONObject(it.readText()) }
+                                .apply {
+                                    // Bundled JSON omits Apollo's __typename; select the Cloud parser.
+                                    put("isCloudWorkout", true)
+                                }
+                            viewModel.launchRecommendedWeightWorkout(content)
+                        }
+                    ) {
+                        Text("Recommended weights")
+                    }
 
                     LazyVerticalStaggeredGrid(
                         modifier = Modifier.fillMaxSize(),
