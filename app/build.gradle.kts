@@ -124,7 +124,7 @@ dependencies {
     implementation(libs.apollo.graphql)
 
 
-    version = System.getenv("GITHUB_VERSION") ?: "v35.4"
+    version = System.getenv("GITHUB_VERSION") ?: "v36"
 
     api("com.fizzup:trainingkit:$version")
 

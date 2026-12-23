@@ -44,7 +44,7 @@ allprojects {
 Check the available library packages [here](https://github.com/orgs/getfizzup/packages?repo_name=trainingkit-android-sdk).
 ```gradle
 dependencies {
-    implementation 'com.fizzup:trainingkit:v32.2'
+    implementation 'com.fizzup:trainingkit:v36'
 }
 ```
 
