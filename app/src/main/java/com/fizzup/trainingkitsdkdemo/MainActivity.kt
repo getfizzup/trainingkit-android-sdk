@@ -5,19 +5,17 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
-import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -107,11 +105,6 @@ class MainActivity : ComponentActivity() {
             }
 
             TrainingKitTestTheme {
-                if (isLoaderDisplayed.value) {
-                    Box {
-                        CircularProgressIndicator()
-                    }
-                }
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -119,7 +112,9 @@ class MainActivity : ComponentActivity() {
                         .systemBarsPadding()
                         .windowInsetsPadding(
                             WindowInsets.navigationBars
-                        ),
+                        )
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -147,18 +142,17 @@ class MainActivity : ComponentActivity() {
                         Text("Recommended weights")
                     }
 
-                    LazyVerticalStaggeredGrid(
-                        modifier = Modifier.fillMaxSize(),
-                        columns = StaggeredGridCells.Fixed(2),
-                        verticalItemSpacing = 16.dp,
-                        contentPadding = PaddingValues(16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    ) {
-                        items(items = itemList.value) {
-                            WorkoutTile(it) { id ->
-                                viewModel.getDemoWorkout(id)
-                            }
+                    itemList.value.forEach { workout ->
+                        Button(
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = !isLoaderDisplayed.value,
+                            onClick = { viewModel.getDemoWorkout(workout.id) }
+                        ) {
+                            Text(workout.name)
                         }
+                    }
+                    if (isLoaderDisplayed.value) {
+                        CircularProgressIndicator()
                     }
                 }
             }
